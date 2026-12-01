@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>היסטוריה לבגרות 29281 (חמ״ד) | מרכז למידה מותאם מיקוד תשפ״ו 2026</title>
+    <!-- טעינת Tailwind CSS לעיצוב מודרני ורספונסיבי -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופנים אקדמיים קריאים בעברית: Heebo ו-Assistant -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- טעינת אייקונים של FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'Assistant', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#fdfbf7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Heebo', 'Assistant', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .source-box {
+            background-color: #fffbeb;
+            border-right: 4px solid #d97706;
+            font-family: 'Assistant', serif;
+        }
+        .tab-active {
+            background-color: #0f172a;
+            color: #fbbf24;
+            border-bottom: 3px solid #f59e0b;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- סרגל עליון (Header) -->
+    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-50 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <!-- כותרת ולוגו -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-900 flex items-center justify-center text-2xl shadow-md shrink-0">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                            היסטוריה לבגרות 29281 <span class="text-gold-400">|</span> חמ״ד (70%)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            מרכז למידה ותרגול מותאם למיקוד תשפ״ו (2026) — על פי מיקודית שאלון 29281
+                        </p>
+                    </div>
+                </div>
+
+                <!-- מד התקדמות אישי + איפוס -->
+                <div class="flex items-center gap-4 bg-navy-800/80 px-4 py-2.5 rounded-xl border border-slate-700">
+                    <div class="flex-1 min-w-[140px]">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300 font-medium">התקדמות בלמידה:</span>
+                            <span id="progress-text" class="text-gold-400 font-bold">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-gold-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="resetProgress()" title="איפוס התקדמות" class="text-slate-400 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-slate-700/50 text-xs">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- שורת חיפוש וניווט לשוניות -->
+            <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- תפריט ניווט -->
+                <nav class="flex overflow-x-auto custom-scrollbar gap-1.5 pb-1 lg:pb-0" id="main-nav">
+                    <button onclick="switchTab('intro-tools')" data-tab="intro-tools" class="nav-btn tab-active whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>מבוא וכלים לבגרות</span>
+                    </button>
+                    <button onclick="switchTab('units-summary')" data-tab="units-summary" class="nav-btn text-slate-300 hover:bg-navy-800 hover:text-white whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>סילבוס וסיכומים (4 החטיבות)</span>
+                    </button>
+                    <button onclick="switchTab('sources-practice')" data-tab="sources-practice" class="nav-btn text-slate-300 hover:bg-navy-800 hover:text-white whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>סדנת שאלות ומחוונים</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn text-slate-300 hover:bg-navy-800 hover:text-white whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>סימולטור חידון אמריקאי</span>
+                    </button>
+                    <button onclick="switchTab('glossary')" data-tab="glossary" class="nav-btn text-slate-300 hover:bg-navy-800 hover:text-white whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-spell-check"></i>
+                        <span>מילון מושגים ומילות הוראה</span>
+                    </button>
+                </nav>
+
+                <!-- חיפוש מהיר באתר -->
+                <div class="relative w-full lg:w-64 shrink-0">
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="חיפוש נושא, מושג או שאלה..." class="w-full bg-navy-800 text-white placeholder-slate-400 text-sm rounded-lg pr-9 pl-3 py-2 border border-slate-700 focus:outline-none focus:border-gold-500 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- אזור הודעות צף (במקום alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- תוכן ראשי -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- תוצאות חיפוש גלובליות (מוצג רק בעת הקלדה בשורת החיפוש) -->
+        <div id="search-results-panel" class="hidden mb-8 bg-white rounded-2xl shadow-md border border-slate-200 p-6 fade-in">
+            <div class="flex items-center justify-between mb-4 border-b pb-3">
+                <h2 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-gold-600"></i>
+                    <span>תוצאות חיפוש עבור: "<span id="search-query-display" class="text-gold-600"></span>"</span>
+                </h2>
+                <button onclick="clearSearch()" class="text-sm text-slate-500 hover:text-navy-900 font-medium">סגור חיפוש ✕</button>
+            </div>
+            <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- לשונית 1: מבוא וכלים לבגרות (פרק 0 במיקודית 29281)                  -->
+        <!-- ===================================================================== -->
+        <section id="tab-intro-tools" class="tab-content fade-in">
+            <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block bg-gold-500/20 text-gold-400 border border-gold-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                        פרק 0 במיקודית | מיומנויות כתיבת תשובה בבגרות
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">איך עונים נכון על שאלה בבגרות בהיסטוריה?</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        אחד האתגרים המרכזיים בבחינה הוא לא רק ידיעת החומר, אלא הבנת מילות ההוראה, פירוק השאלה לתתי-סעיפים ושימוש נכון ב"חוק ה-3" ובתחומי החיים.
+                    </p>
+                </div>
+                <i class="fa-solid fa-compass absolute -left-6 -bottom-6 text-9xl text-white/5 pointer-events-none"></i>
+            </div>
+
+            <!-- כרטיסיות כללי ברזל -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold mb-3">
+                        <i class="fa-solid fa-list-ol"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">חוק ה-3 בבגרות</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        כאשר בשאלה לא מצוין מספר הגורמים, הסיבות, המאפיינים או התוצאות שיש לכתוב (למשל: "הצג את הגורמים ל...") — <strong>תמיד יש לציין 3 פריטים מלאים ומפורטים!</strong>
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg font-bold mb-3">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">פירוק השאלה ומבנה התשובה</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        חלקו כל סעיף לתתי-שאלות, הדגישו מילות הוראה וכמויות, רשמו מילות מפתח בטיוטה, והקפידו על מבנה ברור: <strong>משפט פתיחה מכליל, גוף מחולק לפסקאות ומשפט סיכום</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold mb-3">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">ניתוח קטע מקור ומקור חזותי</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        בקטע קריאה: זהו את סוג המקור, המחבר והאירוע; מותר לצטט אך <strong>חובה להסביר במילים שלכם</strong>. במקור חזותי: קראו קודם את השאלה וקשרו לידע ההיסטורי.
+                    </p>
+                </div>
+            </div>
+
+            <!-- מילון מילות שאלה והוראה -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                <div class="bg-navy-900 text-white px-6 py-4">
+                    <h3 class="text-lg font-extrabold text-gold-400">מילון מילות שאלה והוראה רשמי (משרד החינוך)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm">
+                        <thead class="bg-slate-100 text-navy-900 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="py-3.5 px-5 w-36">מילת ההוראה</th>
+                                <th class="py-3.5 px-5">משמעות ומהלכי ביצוע נדרשים בתשובה</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-5 font-extrabold text-navy-900">ציין</td>
+                                <td class="py-3.5 px-5 text-slate-700">כתיבה במילה או במספר מצומצם של מילים (כותרות/ראשי פרקים) על הנושא או המושג ללא פירוט מורחב.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-5 font-extrabold text-navy-900">הצג / תאר</td>
+                                <td class="py-3.5 px-5 text-slate-700">"צילום תמונת מצב": פירוט התופעה, האירוע או הפעולה (מי, מה, מתי, היכן, מאפיינים) על פי הנלמד או הקטע, <strong>ללא צורך בהבאת סיבות ותוצאות</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-5 font-extrabold text-navy-900">הסבר</td>
+                                <td class="py-3.5 px-5 text-slate-700">הבהרה ופירוש מעמיק: פירוט הגורמים/הסיבות שהביאו לתהליך או התוצאות/ההשפעות שלו, תוך <strong>הבהרת הקשר בין סיבה לתוצאה</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-5 font-extrabold text-navy-900">נמק / בסס</td>
+                                <td class="py-3.5 px-5 text-slate-700">הוכחת טענה או עמדה המוצגת בשאלה על סמך <strong>עובדות היסטוריות, ציטוטים מהמקור, נתונים ודוגמאות</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-5 font-extrabold text-navy-900">השווה</td>
+                                <td class="py-3.5 px-5 text-slate-700">הבהרת הדומה והשונה בין שני עניינים על פי <strong>קריטריונים (תבחינים)</strong> תוך שימוש במילות קישור ("לעומת זאת", "בדומה ל", "בניגוד ל") והסקת מסקנות.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 11 תחומי החיים בהיסטוריה -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-extrabold text-navy-900 mb-1">11 תחומי החיים בהיסטוריה</h3>
+                <p class="text-sm text-slate-500 mb-5">כאשר נדרשים להביא דוגמאות מ"תחומי חיים שונים", היעזרו בחלוקה הבאה:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="life-domains-grid">
+                    <!-- יוזרק דינמית -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- לשונית 2: סילבוס וסיכומים (4 החטיבות של שאלון 29281)                -->
+        <!-- ===================================================================== -->
+        <section id="tab-units-summary" class="tab-content hidden fade-in">
+            <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-md">
+                <span class="inline-block bg-gold-500/20 text-gold-400 border border-gold-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    שאלון 29281 (70% חמ״ד) | מיקוד תשפ״ו 2026
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">סיכומי החומר על פי ארבע החטיבות</h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    בחרו חטיבה לסינון או עברו על כל הנושאים במיקוד. סמנו "סמן כנלמד" כדי לעדכן את מד ההתקדמות האישי שלכם.
+                </p>
+            </div>
+
+            <!-- מסנן חטיבות -->
+            <div class="flex flex-wrap gap-2 mb-6" id="chapter-filters">
+                <button onclick="filterChapters('all')" class="chap-filter-btn bg-navy-900 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm">הכל (4 החטיבות)</button>
+                <button onclick="filterChapters('unit1')" class="chap-filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold">חטיבה 1: מסורת ומודרנה</button>
+                <button onclick="filterChapters('unit2')" class="chap-filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold">חטיבה 2: נאציזם ושואה</button>
+                <button onclick="filterChapters('unit3')" class="chap-filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold">חטיבה 3: מיישוב הארץ למדינה</button>
+                <button onclick="filterChapters('unit4')" class="chap-filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold">חטיבה 4: מדינת ישראל</button>
+            </div>
+
+            <div id="units-summary-container" class="grid grid-cols-1 gap-6">
+                <!-- התוכן יוזרק דינמית -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- לשונית 3: סדנת תרגול שאלות בגרות ומחוונים (שאלות פתוחות)            -->
+        <!-- ===================================================================== -->
+        <section id="tab-sources-practice" class="tab-content hidden fade-in">
+            <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-md">
+                <span class="inline-block bg-gold-500/20 text-gold-400 border border-gold-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    שאלות בגרות אמיתיות מתוך מיקודית 29281 (2016–2025)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">סדנת תרגול שאלות פתוחות ומחוונים</h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    התנסו במענה על שאלות בגרות רשמיות, כתבו טיוטה משלכם, ולאחר מכן פתחו את <strong>המחוון הרשמי</strong> וסמנו ברשימת התיוג אילו נקודות כללתם בתשובה!
+                </p>
+            </div>
+
+            <div id="sources-list" class="space-y-8">
+                <!-- השאלות והמחוונים יוזרקו דינמית -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- לשונית 4: סימולטור חידון אמריקאי (מבחן תרגול)                       -->
+        <!-- ===================================================================== -->
+        <section id="tab-quiz" class="tab-content hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- כותרת החידון ובחירת חטיבה -->
+                    <div class="bg-navy-900 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-gold-400">סימולטור חידון אמריקאי (שאלון 29281)</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">שאלות תרגול מכל 4 החטיבות עם הסברים מפורטים</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="quiz-topic-select" onchange="initQuiz()" class="bg-navy-800 text-white text-sm rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-gold-400">
+                                <option value="all">כל 4 החטיבות (מבחן מעורב)</option>
+                                <option value="unit1">חטיבה 1: מסורת ומודרנה</option>
+                                <option value="unit2">חטיבה 2: נאציזם ושואה</option>
+                                <option value="unit3">חטיבה 3: מיישוב הארץ למדינה</option>
+                                <option value="unit4">חטיבה 4: מדינת ישראל</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- פס ניקוד והתקדמות בחידון -->
+                    <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 flex justify-between items-center text-sm">
+                        <span class="font-bold text-navy-900">שאלה <span id="q-current">1</span> מתוך <span id="q-total">10</span></span>
+                        <span class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">
+                            ניקוד: <span id="q-score">0</span>
+                        </span>
+                    </div>
+
+                    <!-- גוף השאלה -->
+                    <div id="quiz-body" class="p-6 sm:p-8">
+                        <h3 id="q-text" class="text-lg sm:text-xl font-bold text-navy-900 mb-6 leading-snug">
+                            טוען שאלה...
+                        </h3>
+
+                        <div id="q-options" class="space-y-3">
+                            <!-- אפשרויות בחירה יוזרקו כאן -->
+                        </div>
+
+                        <!-- הסבר לאחר מענה -->
+                        <div id="q-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed">
+                        </div>
+
+                        <!-- כפתור המשך -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="q-next-btn" onclick="nextQuestion()" class="hidden bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold px-6 py-3 rounded-xl shadow transition-all flex items-center gap-2">
+                                <span>לשאלה הבאה</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- מסך סיום חידון -->
+                    <div id="quiz-summary" class="hidden p-8 text-center">
+                        <div class="w-20 h-20 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center text-4xl mx-auto mb-4">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-navy-900 mb-2">כל הכבוד! סיימת את התרגול</h3>
+                        <p class="text-slate-600 mb-6">הציון שלך בחידון זה הוא: <span id="final-score-text" class="font-extrabold text-navy-900 text-xl"></span></p>
+                        <button onclick="initQuiz()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-3 rounded-xl shadow transition-all">
+                            <i class="fa-solid fa-rotate-right ml-2"></i> תרגול חדש
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- לשונית 5: מילון מושגים ומילות הוראה                                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-glossary" class="tab-content hidden fade-in">
+            <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-md">
+                <span class="inline-block bg-gold-500/20 text-gold-400 border border-gold-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    מושגי מפתח ומילות הוראה | שאלון 29281
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">מילון מושגים היסטוריים</h2>
+                <p class="text-slate-300 text-sm sm:text-base mb-4">
+                    חפשו וסננו מושגי חובה מארבע החטיבות ומילות הוראה רשמיות לבגרות.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 max-w-2xl">
+                    <div class="relative flex-1">
+                        <input type="text" id="glossary-filter" oninput="renderGlossary()" placeholder="חפש מושג (למשל: אמנציפציה, פרהוד, פקודת כרמיה, לסה פייר)..." class="w-full bg-white text-navy-900 placeholder-slate-500 text-sm rounded-xl pr-10 pl-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+                    </div>
+                    <select id="glossary-cat-filter" onchange="renderGlossary()" class="bg-navy-800 text-white text-sm rounded-xl px-4 py-2.5 border border-slate-700 focus:outline-none focus:border-gold-400">
+                        <option value="all">כל הקטגוריות</option>
+                        <option value="מילות הוראה">מילות הוראה</option>
+                        <option value="חטיבה 1">חטיבה 1: מסורת ומודרנה</option>
+                        <option value="חטיבה 2">חטיבה 2: נאציזם ושואה</option>
+                        <option value="חטיבה 3">חטיבה 3: מיישוב הארץ למדינה</option>
+                        <option value="חטיבה 4">חטיבה 4: מדינת ישראל</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- כרטיסיות המושגים יוזרקו דינמית -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- כותרת תחתונה (Footer) -->
+    <footer class="bg-navy-950 text-slate-400 py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+            <div>
+                <span class="font-bold text-white">מרכז למידה לבגרות בהיסטוריה 29281 (70% חמ״ד)</span> — מותאם למיקוד תשפ״ו 2026.
+            </div>
+            <div class="text-slate-500">
+                בהצלחה רבה בבחינת הבגרות!
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- מאגר נתונים ולוגיקת JavaScript                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. נתוני פרק 0: 11 תחומי החיים בהיסטוריה
+        // -------------------------------------------------------------------------
+        const lifeDomainsData = [
+            { name: 'תחום פוליטי / מדיני', desc: 'יחסים בין האזרח לשלטון ובין מדינות: בחירות, זכויות אזרח, חוקות, מלחמות, הסכמי שלום ושגרירים.' },
+            { name: 'תחום כלכלי', desc: 'כסף, בנקאות, תקציב, תעשייה, מסחר, מיסים, מקצועות, חקלאות, רווחים והפסדים.' },
+            { name: 'תחום חברתי', desc: 'יחסי בני אדם בחברה, מעמדות חברתיים, יחסי רוב ומיעוט, פערים חברתיים ועזרה הדדית.' },
+            { name: 'תחום לאומי', desc: 'רגשות ופעולות הקשורים לשייכות ללאום: שאיפה לעצמאות, ריבונות, סמלים וגאווה לאומית.' },
+            { name: 'תחום תרבותי', desc: 'שעות פנאי ויצירה: ספרות, עיתונות, תיאטרון, קולנוע, מוזיקה, מחול וספורט.' },
+            { name: 'תחום חינוכי', desc: 'ערכים, השכלה, בתי ספר, תוכניות לימודים, רמת אוריינות ומוסדות חינוך.' },
+            { name: 'תחום דמוגרפי', desc: 'הרכב האוכלוסייה ושינויים בה: ילודה, תמותה, נישואין, הגירה, עלייה והתבוללות.' },
+            { name: 'תחום דתי', desc: 'אמונות, מצוות, מסורת, קיום פולחן דתי, מעמד הממסד הדתי ובתי כנסת/כנסיות.' },
+            { name: 'תחום מדעי-טכנולוגי', desc: 'מדעים מדויקים, רפואה, תגליות, מיכון, תחבורה ופיתוח אמצעים טכנולוגיים.' },
+            { name: 'תחום צבאי-ביטחוני', desc: 'צבא, חילות, גיוס, אסטרטגיה, ביצורים, נשק וניהול מערכות לחימה.' },
+            { name: 'תחום משפטי', desc: 'חוקים, בתי משפט, שופטים, שוויון בפני החוק והסדרת זכויות בחקיקה.' }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 2. מאגר נתונים: סילבוס וסיכומים מפורטים - 4 החטיבות (שאלון 29281)
+        // -------------------------------------------------------------------------
+        const unitsSummaryData = [
+            // חטיבה ראשונה - מסורת ומודרנה
+            {
+                id: 'u1-enlightenment',
+                unit: 'unit1',
+                unitName: 'חטיבה 1: מסורת ומודרנה',
+                title: '1.1 תנועת הנאורות והמהפכות הדמוקרטיות (אמריקנית וצרפתית)',
+                subtitle: 'המעבר מסמכות מסורתית-דתית לתבונה, זכויות טבעיות וריבונות העם',
+                icon: 'fa-lightbulb',
+                sections: [
+                    {
+                        heading: 'רעיונות הנאורות לעומת מה שהיה מקובל עד המאה ה-18',
+                        points: [
+                            '<strong>כבוד האדם ואינדיבידואליזם:</strong> בעבר האדם היה כפוף לסמכות האב, האצולה והכנסייה ונתפס רק כחלק מקבוצה; הנאורות הציבה את הפרט במרכז כאחראי לגורלו.',
+                            '<strong>רציונליזם וספקנות:</strong> בעבר הייתה אמונה עיוורת בממסד ובמסורת; הנאורות קידשה את כוח התבונה, הטלת הספק והפרדת הדת מהמדינה (חילון וסובלנות דתית).',
+                            '<strong>זכויות טבעיות והאמנה החברתית:</strong> לכל אדם זכויות מולדות (חיים, חירות, קניין ואושר) שניתנו מן הבורא ואינן תלויות בשליט. המדינה נועדה לשרת את האזרחים (ולא טובת המלך כטובת הממלכה).',
+                            '<strong>הפרדת רשויות ושוויון:</strong> חלוקת הכוח השלטוני למחוקקת, מבצעת ושופטת למניעת עריצות; ביטול מעמדות הייחוס וקריאה לשוויון בפני החוק (כולל ראשית העיסוק בזכויות נשים, כגון ג\'ון סטיוארט מיל).'
+                        ]
+                    },
+                    {
+                        heading: 'השפעת הנאורות על המהפכה האמריקנית והמהפכה הצרפתית',
+                        points: [
+                            '<strong>המהפכה האמריקנית (1776):</strong> הכרזת העצמאות מעגנת את הזכות לחיים, חירות ורדיפת האושר; הקמת משטר דמוקרטי ייצוגי עם הפרדת רשויות; התיקון הראשון לחוקה מבטיח סובלנות דתית וחופש ביטוי.',
+                            '<strong>המהפכה הצרפתית (1789):</strong> פרסום "הצהרת זכויות האדם והאזרח", ביטול זכויות היתר של האצולה והכמורה, הפיכת האומה למקור הריבונות (האסיפה הלאומית), ניסיונות להפרדת דת ומדינה והפיכת כנסיות ל"היכלי תבונה".'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'u1-ideologies',
+                unit: 'unit1',
+                unitName: 'חטיבה 1: מסורת ומודרנה',
+                title: '1.2 התנועות האידאולוגיות: ליברליזם, סוציאליזם ולאומיות',
+                subtitle: 'אידאולוגיות כמחוללות שינויים חברתיים, כלכליים ומדיניים במאה ה-19',
+                icon: 'fa-scale-balanced',
+                sections: [
+                    {
+                        heading: 'ליברליזם מול סוציאליזם (רקע וזרמים)',
+                        points: [
+                            '<strong>ליברליזם:</strong> ממשיך את הנאורות – האדם חופשי וריבון לעצמו. דוגל בזכויות אזרח, חופש ביטוי וקניין, וכלכלת "שוק חופשי" (מדיניות "לסה פייר" – צמצום התערבות המדינה).',
+                            '<strong>רקע לצמיחת הסוציאליזם:</strong> המהפכה התעשייתית והעיור יצרו פער חריף בין הבורגנות העשירה לפרולטריון (מעמד הפועלים המנוצל בתנאי עבודה קשים).',
+                            '<strong>זרמי הסוציאליזם:</strong> (1) <em>אוטופי:</em> קריאה לחזרה לחיים בטבע או הקמת קהילות שיתופיות ושיפור תנאי הפועלים בהסכמה; (2) <em>מהפכני (מרקסיזם/קומוניזם):</em> מלחמת מעמדות ומהפכה אלימה להשתלטות הפרולטריון על אמצעי הייצור ("דיקטטורה של הפרולטריון"); (3) <em>דמוקרטי-חוקתי:</em> השגת צדק חברתי בדרכי שלום וחקיקה (מיסוי פרוגרסיבי, מדינת רווחה, איגודים מקצועיים).'
+                        ]
+                    },
+                    {
+                        heading: 'לאומיות מודרנית (שני דגמים) ולאומנות',
+                        points: [
+                            '<strong>לאומיות אתנית-היסטורית:</strong> התארגנות סביב מוצא, היסטוריה, שפה, דת ומולדת משותפת – אנשים נולדים לתוכה (דוגמאות: גרמניה, איטליה, פולין, יוון).',
+                            '<strong>לאומיות ליברלית-אזרחית:</strong> התארגנות סביב ערכים משותפים (חירות, שוויון, דמוקרטיה) ומסגרת מדינית מתוך בחירה (דוגמאות: ארה"ב, צרפת, בריטניה).',
+                            '<strong>לאומנות (הקצנה):</strong> תפיסה הרואה בלאום ערך עליון מעל זכויות אדם, המובילה לפגיעה במיעוטים ולשלילת ריבונותם של עמים אחרים (עומדת בסתירה לעקרונות השוויון והזכויות הטבעיות של הנאורות).'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'u1-totalitarian-jews',
+                unit: 'unit1',
+                unitName: 'חטיבה 1: מסורת ומודרנה',
+                title: '1.3–1.7 משטרים טוטליטריים, מעמד היהודים, השכלה וציונות',
+                subtitle: 'פשיזם וקומוניזם, אמנציפציה באירופה ובארצות האסלאם, זרמים ביהדות והרצל',
+                icon: 'fa-menorah',
+                sections: [
+                    {
+                        heading: 'המשטרים הטוטליטריים והסכם ריבנטרופ-מולוטוב (1939)',
+                        points: [
+                            '<strong>מאפייני הטוטליטריות (פשיזם, קומוניזם, נאציזם):</strong> מפלגה אחת, אידאולוגיה רשמית כוללת, פולחן אישיות למנהיג (סטלין, מוסוליני, היטלר), שליטה בתקשורת ובתעמולה, טרור ומשטרה חשאית, ושלילת זכויות הפרט לטובת הכלל.',
+                            '<strong>הסכם ריבנטרופ-מולוטוב (אוגוסט 1939):</strong> הסכם אי-התקפה ל-10 שנים בין גרמניה הנאצית לבריה"מ הקומוניסטית (חרף הניגוד האידאולוגי) שכלל נספח סודי לחלוקת פולין והארצות הבלטיות. הופר בידי היטלר ביוני 1941 ("מבצע ברברוסה") למימוש "מרחב המחיה" ומיגור הקומוניזם.'
+                        ]
+                    },
+                    {
+                        heading: 'מעמד היהודים בעת החדשה, השכלה, זרמים וציונות',
+                        points: [
+                            '<strong>אמנציפציה באירופה:</strong> הענקת שוויון זכויות אזרחי ומשפטי ליהודים (החל מצרפת במהפכה), לצד תגובות נגד כמו "הסנהדרין" של נפוליאון ואנטישמיות מודרנית.',
+                            '<strong>יהודי ארצות האסלאם (שינויים לטובה ולרעה):</strong> התחזקות מעצמות אירופה הביאה לשחרור ממעמד ה"ד\'ימי", לרפורמות ה"טנזימאט" באימפריה העות\'מאנית ול"פקודת כרמיה" (1870) שהעניקה אזרחות צרפתית ליהודי אלג\'יריה; מנגד חדרה אנטישמיות אירופית (עלילת דמשק) והתרחשו פרעות כמו "הפרהוד" בעיראק (1941).',
+                            '<strong>תנועת ההשכלה והזרמים ביהדות:</strong> קריאה להשתלבות בחברה דרך לימודי חול, שפת המדינה ופרודוקטיביזציה (מנדלסון), שהולידה תגובות מגוונות: רפורמה, אורתודוקסיה ("חדש אסור מן התורה" של החת"ם סופר מול "תורה עם דרך ארץ" של רש"ר הירש) והתנועה הקונסרבטיבית.',
+                            '<strong>התנועה הציונית:</strong> צמחה על רקע האנטישמיות המודרנית ("סופות בנגב", משפט דרייפוס) והתעוררות הלאומיות. בנימין זאב הרצל הפך את הציונות לתנועה מדינית מאורגנת ("מדינת היהודים", הקונגרס הציוני הראשון בבאזל 1897).'
+                        ]
+                    }
+                ]
+            },
+
+            // חטיבה שנייה - נאציזם ושואה
+            {
+                id: 'u2-nazi-holocaust',
+                unit: 'unit2',
+                unitName: 'חטיבה 2: נאציזם ושואה',
+                title: '2.1–2.6 האידאולוגיה הנאצית, העלייה לשלטון ומלחמת העולם השנייה',
+                subtitle: 'עקרונות הנאציזם, מדיניות אנטי-יהודית (1933–1939) ומהלכי המלחמה (1939–1945)',
+                icon: 'fa-shield-halved',
+                sections: [
+                    {
+                        heading: 'אידאולוגיה, התבססות ומדיניות אנטי-יהודית (1933–1939)',
+                        points: [
+                            '<strong>עקרונות האידאולוגיה הנאצית:</strong> תורת הגזע (עליונות הגזע הארי ומאבק מתמיד בין גזעים), אנטישמיות גזעית (היהודי כ"אנטי-גזע" ומקור כל הרע), "מרחב מחיה" במזרח אירופה, שלילת הדמוקרטיה ועיקרון הפיהרר.',
+                            '<strong>התבססות המשטר (1933–1934):</strong> שריפת הרייכסטאג וצו החירום, חוק ההסמכה, "ליל הסכינים הארוכות", האחדת המדינה ומיזוג תפקידי הקנצלר והנשיא בידי היטלר.',
+                            '<strong>המדיניות האנטי-יהודית (1933–1939):</strong> בידוד והשפלה הדרגתיים – יום החרם והחוק להחזרת הפקידות (1933), חוקי נירנברג לשלילת האזרחות (1935), אריזציה כלכלית ופוגרום "ליל הבדולח" (נובמבר 1938) כנקודת מפנה לאלימות פיזית.'
+                        ]
+                    },
+                    {
+                        heading: 'מהלכי מלחמת העולם השנייה (1939–1945)',
+                        points: [
+                            '<strong>השלב הראשון (1939–1941):</strong> פלישה לפולין ("מלחמת בזק"), כיבוש מערב אירופה וצרפת, "הקרב על בריטניה" ומבצע ברברוסה (פלישה לבריה"מ ביוני 1941).',
+                            '<strong>הרחבת המלחמה והמפנה (1941–1943):</strong> התקפת יפן על פרל הרבור והצטרפות ארה"ב למלחמה; קרבות המפנה – סטלינגרד בחזית המזרחית, אל-עלמיין בצפון אפריקה ומידוויי באוקיינוס השקט.',
+                            '<strong>הכרעה וסיום המלחמה (1944–1945):</strong> הפלישה לנורמנדי (יוני 1944), כיתור ברלין וכניעת גרמניה (מאי 1945), והטלת פצצות האטום על הירושימה ונגסאקי שהביאו לכניעת יפן (אוגוסט 1945).'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'u2-shoah-resistance',
+                unit: 'unit2',
+                unitName: 'חטיבה 2: נאציזם ושואה',
+                title: '2.7–2.13 גורל היהודים בשואה, עמידה, התנגדות ושארית הפליטה',
+                subtitle: 'הגטאות, הפתרון הסופי, יודנראט, חסידי אומות העולם, מרד ורשה והכחשת השואה',
+                icon: 'fa-flame',
+                sections: [
+                    {
+                        heading: 'הגטאות, הפתרון הסופי וההתמודדות היומיומית',
+                        points: [
+                            '<strong>הגטאות (1939–1941):</strong> כליאה, הרעבה, צפיפות ומחלות במטרה לשבור את רוח היהודים ולבודדם ("איגרת הבזק" של היידריך).',
+                            '<strong>הפתרון הסופי (מ-1941):</strong> רצח המוני בבורות ירי (איינזצגרופן בבריה"מ), ועידת ואנזה (ינואר 1942) לתיאום ההשמדה השיטתית, והפעלת מחנות ההשמדה (חלמנו, בלז\'ץ, סוביבור, טרבלינקה, מיידנק ואושוויץ-בירקנאו).',
+                            '<strong>עמידה יהודית ("קידוש החיים") ויודנראט:</strong> מאבק לשמירת צלם אנוש דרך עזרה הדדית, חינוך ותרבות מחתרתית (ארכיון "עונג שבת"); היודנראט (מועצת היהודים) נדרש לבצע את פקודות הנאצים תוך ניסיון להציל את הקהילה – דילמה מוסרית בלתי אפשרית.'
+                        ]
+                    },
+                    {
+                        heading: 'התנגדות מזוינת, חסידי אומות העולם ושארית הפליטה',
+                        points: [
+                            '<strong>התנגדות מזוינת:</strong> מרידות בגטאות (שיאן במרד גטו ורשה באפריל 1943 בהנהגת מרדכי אנילביץ\' ואי"ל/אצ"י), מרידות במחנות ההשמדה ולחימת הפרטיזנים ביערות.',
+                            '<strong>חסידי אומות העולם:</strong> לא-יהודים שסיכנו את חייהם להצלת יהודים ללא תמורה חומרית (כגון ראול ולנברג ואוסקר שינדלר).',
+                            '<strong>שארית הפליטה והכחשת השואה:</strong> ניצולי השואה במחנות העקורים באירופה שנאבקו לעלות לארץ ישראל ("הבריחה" וההעפלה), ולצידם המאבק בתופעת הכחשת השואה בעולם.'
+                        ]
+                    }
+                ]
+            },
+
+            // חטיבה שלישית - מיישוב הארץ להקמת מדינה
+            {
+                id: 'u3-yishuv-mandate',
+                unit: 'unit3',
+                unitName: 'חטיבה 3: מיישוב הארץ למדינה',
+                title: '3.1–3.5 היישוב החדש, הצהרת בלפור, המנדט והפועל המזרחי',
+                subtitle: 'מהתקופה העות\'מאנית לבית הלאומי הבריטי, עליות והתיישבות דתית-חלוצית',
+                icon: 'fa-wheat-awn',
+                sections: [
+                    {
+                        heading: 'היישוב בתקופה העות\'מאנית, הצהרת בלפור (1917) והמנדט',
+                        points: [
+                            '<strong>היישוב החדש מול היישוב הישן:</strong> גלי העלייה הראשונה (הקמת המושבות) והשנייה (כיבוש העבודה, הקמת הקבוצה/הקיבוץ ותל אביב) יצרו מתח בין מסורת לחידוש סביב דמותו התרבותית והדתית של היישוב.',
+                            '<strong>הצהרת בלפור (2 בנובמבר 1917):</strong> הכרה בריטית רשמית בזכות העם היהודי לבית לאומי בארץ ישראל, שניתנה מתוך אינטרסים אסטרטגיים במלחמת העולם הראשונה והשפעה ציונית (חיים ויצמן).',
+                            '<strong>המנדט הבריטי (1922):</strong> אישור חבר הלאומים לבריטניה לנהל את ארץ ישראל ולסייע בהקמת הבית הלאומי תוך שמירה על זכויות כל התושבים.'
+                        ]
+                    },
+                    {
+                        heading: 'התיישבות ועלייה: תנועת "הפועל המזרחי"',
+                        points: [
+                            '<strong>רעיון "תורה ועבודה":</strong> תנועת הפועל המזרחי (הוקמה ב-1922) שילבה חיי תורה ושמירת מצוות עם עבודה יצרנית, חקלאות והתיישבות חלוצית שיתופית.',
+                            '<strong>מפעלי התיישבות:</strong> הקמת מושבים וקיבוצים דתיים (כגון כפר הרא"ה, טירת צבי וקבוצת יבנה), בניית מוסדות חינוך, תרבות ועבודה דתיים והשתלבות בהנהגת היישוב.'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'u3-conflict-struggle',
+                unit: 'unit3',
+                unitName: 'חטיבה 3: מיישוב הארץ למדינה',
+                title: '3.6–3.7 העימות הערבי-יהודי, הפרהוד והמאבק בבריטים (1936–1947)',
+                subtitle: 'המרד הערבי, ועדת פיל, הספר הלבן השלישי, הפרהוד ותנועת המרי העברי',
+                icon: 'fa-flag',
+                sections: [
+                    {
+                        heading: 'המרד הערבי (1936–1939), ועדת פיל, הספר הלבן והפרהוד',
+                        points: [
+                            '<strong>המרד הערבי (מאורעות תרצ"ו–תרצ"ט):</strong> שביתה כללית ופעולות טרור של ערביי ארץ ישראל נגד היישוב והבריטים בדרישה להפסקת העלייה ומכירת הקרקעות.',
+                            '<strong>ועדת פיל (1937) והספר הלבן השלישי (1939):</strong> ועדת פיל הציעה לראשונה חלוקת הארץ לשתי מדינות; אך עם התקרבות מלה"ע ה-2 פרסמה בריטניה את "הספר הלבן" (מקדונלד) שהגביל דרסטית את העלייה (75 אלף ל-5 שנים) ואת רכישת הקרקעות.',
+                            '<strong>השפעת העימות והפרהוד (1941):</strong> התבססות "חומה ומגדל" והקמת הפלמ"ח ביישוב; במקביל, התעמולה הפרו-נאצית וההסתה של המופתי חאג\' אמין אל-חוסייני הובילו לפוגרום "הפרהוד" ביהודי בגדאד (יוני 1941).'
+                        ]
+                    },
+                    {
+                        heading: 'מאבק היישוב בבריטים (1945–1947) ומסירת המנדט לאו"ם',
+                        points: [
+                            '<strong>דרכי המאבק:</strong> הקמת "תנועת המרי העברי" (שיתוף פעולה זמני בין ההגנה, האצ"ל והלח"י – "ליל הרכבות", "ליל הגשרים"), מאבק ההעפלה (אוניית "אקסודוס") והתיישבות ("11 הנקודות בנגב").',
+                            '<strong>העברת השאלה לאו"ם:</strong> לנוכח התנגדות היישוב, הלחץ האמריקאי והקושי הכלכלי של בריטניה לאחר המלחמה, החזירה בריטניה את המנדט לאו"ם (פברואר 1947).'
+                        ]
+                    }
+                ]
+            },
+
+            // חטיבה רביעית - מדינת ישראל
+            {
+                id: 'u4-independence-aliyah',
+                unit: 'unit4',
+                unitName: 'חטיבה 4: מדינת ישראל',
+                title: '4.1–4.2 מלחמת העצמאות, הכרזת המדינה וגלי העלייה והקליטה',
+                subtitle: 'כ"ט בנובמבר, הקמת המדינה, עליות שנות ה-50/60, בריה"מ (שנות ה-70) ואתיופיה',
+                icon: 'fa-star-of-david',
+                sections: [
+                    {
+                        heading: 'מלחמת העצמאות (1947–1949) והכרזת המדינה',
+                        points: [
+                            '<strong>שלב א\' (כ"ט בנובמבר 1947 – 14 במאי 1948):</strong> מלחמה אזרחית נגד ערביי הארץ ו"צבא ההצלה", מצור על ירושלים ומעבר למתקפה ("תוכנית ד\'" ומבצע נחשון).',
+                            '<strong>הכרזת המדינה (ה\' באייר תש"ח, 14.5.1948):</strong> הכרזת העצמאות בידי דוד בן-גוריון, הקמת ממשלה זמנית וצה"ל.',
+                            '<strong>שלב ב\' (מאי 1948 – יולי 1949):</strong> פלישת צבאות ערב, בלימת הפולשים, התארגנות מחדש בהפוגות, מבצעי הכרעה (דני, יואב, חירם, עובדה) וחתימת הסכמי שביתת הנשק ברודוס (לצד היווצרות בעיית הפליטים הפלסטיניים).'
+                        ]
+                    },
+                    {
+                        heading: 'עלייה, קליטה והתיישבות במדינת ישראל',
+                        points: [
+                            '<strong>העלייה ההמונית (שנות ה-50 וה-60):</strong> הכפלת האוכלוסייה (מבצעי "מרבד הקסמים" מתימן ו"עזרא ונחמיה" מעיראק, עליות מצפון אפריקה ומאירופה). קליטה במעברות, מדיניות הצנע ומדיניות "כור ההיתוך".',
+                            '<strong>העלייה מבריה"מ (שנות ה-70):</strong> מאבק "אסירי ציון" והתעוררות לאומית לאחר מלחמת ששת הימים הביאו לפתיחת שערי בריה"מ לעליית כ-150 אלף יהודים.',
+                            '<strong>העלייה מאתיופיה:</strong> מסע רגלי מפרך דרך סודאן ומבצעי הצלה חשאיים ("מבצע משה" 1984 ו"מבצע שלמה" 1991) להעלאת קהילת ביתא ישראל.'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'u4-society-sixday',
+                unit: 'unit4',
+                unitName: 'חטיבה 4: מדינת ישראל',
+                title: '4.3–4.4 החברה הישראלית ומלחמת ששת הימים (1967)',
+                subtitle: 'עיצוב החברה הישראלית, תקופת ההמתנה, מהלכי מלחמת ששת הימים ותוצאותיה',
+                icon: 'fa-map-location-dot',
+                sections: [
+                    {
+                        heading: 'החברה הישראלית ומתחים מרכזיים',
+                        points: [
+                            '<strong>מ"כור היתוך" לרב-תרבותיות:</strong> המעבר משאיפה לאחידות תרבותית להכרה במורשת של העדות השונות (למשל בעקבות אירועי ואדי סאליב 1959 ותנועת "הפנתרים השחורים" 1971).',
+                            '<strong>יחסי דתיים וחילונים:</strong> הסדר "הסטטוס קוו" (שבת, כשרות, אישות וחינוך) כבסיס לחיים משותפים במדינה יהודית ודמוקרטית.'
+                        ]
+                    },
+                    {
+                        heading: 'מלחמת ששת הימים (יוני 1967) – גורמים, מהלך ותוצאות',
+                        points: [
+                            '<strong>גורמים ותקופת ההמתנה:</strong> סגירת מצרי טיראן בידי נאצר, הכנסת כוחות מצריים לסיני, סילוק כוחות האו"ם ובריתות הגנה ערביות שיצרו חרדה קיומית בישראל.',
+                            '<strong>מהלך המלחמה (5–10 ביוני 1967):</strong> מתקפת מנע אווירית ("מבצע מוקד") שהשמידה את חילות האוויר הערביים, וכיבוש סיני ורצועת עזה, יהודה ושומרון ומזרח ירושלים (איחוד ירושלים ושחרור הכותל), ורמת הגולן.',
+                            '<strong>תוצאות והשפעות:</strong> מעבר מחרדה לאופוריה, התעוררות אמונית-ציונית והתיישבות ביש"ע, לצד דיפלומטיית "שלושת הלאווים" של ועידת ח\'רטום והחלטה 242 של האו"ם.'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 3. מאגר נתונים: סדנת שאלות בגרות פתוחות ומחוונים (מתוך המיקודית 29281)
+        // -------------------------------------------------------------------------
+        const sourcePracticeData = [
+            {
+                id: 'src-29281-1',
+                examRef: 'בגרות חורף 2019 (שאלון 29281) | חטיבה 1: הנאורות והמהפכות',
+                title: 'רעיונות הנאורות והשפעתם על המהפכה האמריקנית והצרפתית',
+                sourceText: 'הוגי הנאורות הציגו השקפת עולם שונה מזו שהייתה מקובלת עד המאה ה-18, וקראו לעריכת שינויים מקיפים בחברה ובסדרי השלטון.',
+                question: '1. ציין רעיון אחד של הוגי הנאורות, והסבר כיצד הוא מבטא שינוי בסדרי החברה או השלטון לעומת מה שהיה מקובל עד המאה ה-18.\n2. הצג את ההשפעה של אחד מרעיונות הנאורות על ארצות הברית בימי המהפכה האמריקנית או על צרפת בימי המהפכה הצרפתית.',
+                rubricChecklist: [
+                    '<strong>רעיון השוויון / כבוד האדם:</strong> עד המאה ה-18 המעמד והזכויות נקבעו לפי ייחוס והשתייכות למעמד; הנאורות קבעה שלכל בני האדם ערך וזכויות שוות ושהאדם אחראי לגורלו.',
+                    '<strong>זכויות טבעיות / האמנה החברתית / הפרדת רשויות:</strong> בעבר השליט פעל בשרירותיות וטובת המלך נתפסה כטובת הממלכה; הנאורות קבעה שהשלטון חייב להגן על זכויות טבעיות (חיים, חירות, קניין) ולחלק את הכוח לשלוש רשויות.',
+                    '<strong>השפעה בארה"ב:</strong> עיגון הזכויות הטבעיות בהכרזת העצמאות, הנהגת משטר דמוקרטי ייצוגי והפרדת רשויות, או התיקון הראשון לחוקה (סובלנות דתית וחופש ביטוי).',
+                    '<strong>השפעה בצרפת:</strong> ניסוח הצהרת זכויות האדם והאזרח, ביטול המעמדות, מתן זכות הצבעה למעמד השלישי והקמת האסיפה הלאומית.'
+                ]
+            },
+            {
+                id: 'src-29281-2',
+                examRef: 'בגרות חורף 2025 (שאלון 29281) | חטיבה 1: תנועות אידאולוגיות',
+                title: 'השוואה בין הסוציאליזם המהפכני לסוציאליזם הדמוקרטי',
+                sourceText: 'האידאולוגיה של הסוציאליזם התגבשה באירופה במאה ה-19 על רקע המהפכה התעשייתית ומצוקת הפועלים, והתפצלה לזרמים מרכזיים.',
+                question: '1. ציין נקודת דמיון אחת בין האידאולוגיה של הסוציאליזם המהפכני ובין האידאולוגיה של הסוציאליזם הדמוקרטי.\n2. הצג את ההבדל בין שתי התנועות בנוגע לדרכי הפעולה להקמת חברה סוציאליסטית.\n3. הצג את ההבדל ביניהן בנוגע לחברה האידיאלית ששאפו ליצור.',
+                rubricChecklist: [
+                    '<strong>נקודת דמיון:</strong> שתיהן שואפות ליצור חברה שוויונית וצודקת יותר, ולהיטיב את מצב הפועלים אל מול הניצול הקפיטליסטי.',
+                    '<strong>הבדל בדרכי הפעולה:</strong> הסוציאליזם המהפכני דוגל במלחמת מעמדות ובמהפכה אלימה של הפרולטריון להרס המוסדות הקיימים; לעומת זאת, הסוציאליזם הדמוקרטי פועל באמצעות חקיקה, מיסוי פרוגרסיבי ואיגודים מקצועיים בתוך המוסדות הדמוקרטיים.',
+                    '<strong>הבדל בחברה האידיאלית:</strong> המהפכני שואף לשינוי מיידי בבת אחת, ביטול מוחלט של הרכוש הפרטי ושליטת הפועלים באמצעי הייצור; לעומתו, הדמוקרטי שואף לשינויים הדרגתיים והתערבות המדינה למיתון פערים מבלי לערער את הסדר החברתי מן היסוד.'
+                ]
+            },
+            {
+                id: 'src-29281-3',
+                examRef: 'בגרות קיץ 2019 (שאלון 29281) | חטיבה 1: משטרים טוטליטריים',
+                title: 'הסכם ריבנטרופ-מולוטוב והפרתו ב"מבצע ברברוסה" (1939–1941)',
+                sourceText: 'הקומוניזם והנאציזם היו שניהם משטרים טוטליטריים אך האידאולוגיות שלהם היו מנוגדות. למרות הניגוד האידאולוגי, נחתם באוגוסט 1939 הסכם ריבנטרופ-מולוטוב בין גרמניה ובין ברית המועצות.',
+                question: '1. הצג הסכם זה (שני סעיפים מרכזיים).\n2. הסבר מדוע הפרה גרמניה הנאצית את ההסכם כעבור שנתיים במבצע ברברוסה (יוני 1941).',
+                rubricChecklist: [
+                    '<strong>הצגת ההסכם:</strong> (1) הסכם אי-התקפה הדדי בין גרמניה לבריה"מ למשך 10 שנים; (2) נספח סודי לחלוקת שטחי פולין, ליטא והארצות הבלטיות בין שתי המדינות.',
+                    '<strong>הסבר להפרה (מניע אידאולוגי):</strong> מימוש רעיון "מרחב המחיה" במזרח אירופה ומלחמת חורמה בקומוניזם (שנתפס בעיני הנאצים כאידאולוגיה יהודית עוינת).',
+                    '<strong>הסבר להפרה (מניע צבאי-אסטרטגי):</strong> תחושת ביטחון של גרמניה לאחר כיבוש מערב אירופה וצרפת, הצטרפות מדינות הציר (הונגריה, רומניה, בולגריה), בידודה של בריטניה ואי-התערבות ארה"ב באותו שלב.'
+                ]
+            },
+            {
+                id: 'src-29281-4',
+                examRef: 'בגרות חורף 2019 (שאלון 29281) | חטיבה 1: יהודי ארצות האסלאם',
+                title: 'תמורות במעמד היהודים בארצות האסלאם במאות ה-19 וה-20',
+                sourceText: 'במהלך המאה ה-19 והמאה ה-20 חלו שינויים במצבם של יהודים בארצות האסלאם – לעיתים לטובה ולעיתים לרעה – בעקבות תהליכים שונים שקרו בעולם.',
+                question: '1. הצג שינוי לטובה ושינוי לרעה שחל במצבם של יהודים בארצות האסלאם.\n2. הסבר כיצד כל אחד מן השינויים שהצגת הושפע מן התהליכים הבאים: התחזקות המעצמות האירופיות, חדירת רעיונות ההשכלה, או התבססות הבית הלאומי בארץ ישראל.',
+                rubricChecklist: [
+                    '<strong>שינוי לטובה (התחזקות מעצמות אירופה):</strong> שחרור ממעמד בני החסות ("ד\'ימי"), רפורמות ה"טנזימאט" באימפריה העות\'מאנית להשוואת זכויות, או "פקודת כרמיה" (1870) שהעניקה אזרחות צרפתית ליהודי אלג\'יריה.',
+                    '<strong>שינוי לטובה (חדירת ההשכלה):</strong> הקמת בתי ספר מודרניים (כגון רשת אליאנס/כי"ח וחינוך מודרני בתימן), הרחבת תחומי הלימוד ושיפור המעמד הכלכלי והחברתי.',
+                    '<strong>שינוי לרעה (אנטישמיות והבית הלאומי):</strong> חדירת אנטישמיות אירופית (עלילת דמשק 1840), ביטול האזרחות הצרפתית תחת משטר וישי, והתגברות העוינות על רקע הסכסוך בארץ ישראל והסתת המופתי (למשל פוגרום "הפרהוד" בעיראק ב-1941).'
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 4. מאגר נתונים: סימולטור חידון אמריקאי (כל 4 החטיבות - 29281)
+        // -------------------------------------------------------------------------
+        const quizQuestionsData = [
+            {
+                topic: 'unit1',
+                question: 'מהו ההבדל המרכזי בין "לאומיות אתנית-היסטורית" לבין "לאומיות ליברלית-אזרחית"?',
+                options: [
+                    'לאומיות אתנית מבוססת על מוצא, היסטוריה ושפה משותפת שאליהם נולדים, בעוד לאומיות ליברלית מבוססת על ערכים משותפים והצטרפות מתוך בחירה',
+                    'לאומיות אתנית התקיימה רק בארה"ב, בעוד לאומיות ליברלית התקיימה רק בגרמניה ובאיטליה',
+                    'לאומיות ליברלית שוללת כל מסגרת מדינית, בעוד לאומיות אתנית דוגלת בביטול הגבולות',
+                    'אין כל הבדל בין שני הדגמים – שניהם זהים לחלוטין'
+                ],
+                correct: 0,
+                explanation: 'ע"פ המיקודית (חטיבה 1, עמ\' 15): לאומיות אתנית (גרמניה, איטליה, פולין) נשענת על קרבת דם, שפה ועבר משותף; לאומיות ליברלית (ארה"ב, צרפת) נשענת על ערכי שוויון, חירות ואזרחות משותפת.'
+            },
+            {
+                topic: 'unit1',
+                question: 'כיצד באה לידי ביטוי מדיניות "לסה פייר" (Laissez-faire) באידאולוגיה הליברלית?',
+                options: [
+                    'הלאמת כל המפעלים והבנקים בידי הממשלה',
+                    'צמצום מעורבות המדינה בכלכלה ומתן חופש פעולה מלא לשוק החופשי ולבעלי הקניין',
+                    'קביעת שכר שווה לכל העובדים בחוק של הפרלמנט',
+                    'איסור על מסחר בינלאומי והקמת משק אוטרקי סגור'
+                ],
+                correct: 1,
+                explanation: 'הליברליזם הכלכלי דוגל בשוק חופשי, תחרות חופשית, הגנה על זכות הקניין וצמצום התערבות המדינה בחיי הפרט ובכלכלה.'
+            },
+            {
+                topic: 'unit1',
+                question: 'מה הייתה משמעותה של "פקודת כרמיה" משנת 1870 עבור יהודי אלג\'יריה?',
+                options: [
+                    'שלילת זכויותיהם של היהודים והחזרתם למעמד בני חסות (ד\'ימי)',
+                    'הענקת אזרחות צרפתית מלאה ושוויון זכויות משפטי ליהודי אלג\'יריה',
+                    'גירוש כל יהודי אלג\'יריה לצרפת',
+                    'איסור על לימודי קודש בבתי הספר היהודיים'
+                ],
+                correct: 1,
+                explanation: 'ע"פ המיקודית (חטיבה 1, עמ\' 24): צרפת הרחיבה את האמנציפציה ליהודי אלג\'יריה באמצעות פקודת כרמיה, מה שהביא לשיפור משמעותי במעמדם המשפטי והאזרחי.'
+            },
+            {
+                topic: 'unit2',
+                question: 'מדוע נחשב פוגרום "ליל הבדולח" (נובמבר 1938) לנקודת מפנה במדיניות האנטי-יהודית של הנאצים?',
+                options: [
+                    'היה זה המעבר הראשון לשימוש באלימות פיזית המונית, שריפת בתי כנסת, הרס רכוש ומעצר עשרות אלפי יהודים במחנות ריכוז',
+                    'בלילה זה נחקקו לראשונה חוקי נירנברג',
+                    'בלילה זה נפתחה מלחמת העולם השנייה בפלישה לפולין',
+                    'המשטר הנאצי ביטל בעקבותיו את ההגבלות הכלכליות על היהודים'
+                ],
+                correct: 0,
+                explanation: 'עד נובמבר 1938 התמקדה המדיניות הנאצית בחקיקה, בידוד ונישול כלכלי; ליל הבדולח סימן את המעבר לאלימות פיזית גלויה וחסרת רסן ולהאצת ההגירה הכפויה.'
+            },
+            {
+                topic: 'unit2',
+                question: 'מה הייתה מטרת כינוסה של "ועידת ואנזה" בינואר 1942?',
+                options: [
+                    'חתימה על הסכם שלום בין גרמניה לבריטניה',
+                    'תיאום ושיתוף פעולה בין כל משרדי הממשלה ורשויות הרייך לביצוע השיטתי של "הפתרון הסופי" – השמדת יהודי אירופה',
+                    'הקמת גטאות חדשים במערב אירופה',
+                    'החלטה על פלישה לברית המועצות'
+                ],
+                correct: 1,
+                explanation: 'היידריך כינס את נציגי משרדי הממשלה, הרכבות וה-SS כדי לייעל ולתאם את ביצוע "הפתרון הסופי" (השמדת כ-11 מיליון יהודים באירופה).'
+            },
+            {
+                topic: 'unit2',
+                question: 'מהי משמעות המושג "עמידה יהודית" (קידוש החיים) בתקופת השואה?',
+                options: [
+                    'רק לחימה בנשק חם נגד חיילים גרמנים',
+                    'כל פעולה שנועדה לשמור על צלם אנוש, ערבות הדדית, חינוך, תרבות, שמירת מצוות ותיעוד חרף תנאי הדיכוי',
+                    'הסכמה מלאה לדרישות הנאצים ללא כל מחאה',
+                    'הגירה חוקית לארצות הברית בשנת 1944'
+                ],
+                correct: 1,
+                explanation: 'עמידה יהודית כוללת את מכלול הביטויים של המאבק לשרוד פיזית ורוחנית (בתי תמחוי, חינוך מחתרתי, תפילה בסתר, ארכיון "עונג שבת") מעבר להתנגדות המזוינת.'
+            },
+            {
+                topic: 'unit3',
+                question: 'מה היה הרעיון המרכזי שעמד בבסיס פעילותה של תנועת "הפועל המזרחי" שהוקמה בשנת 1922?',
+                options: [
+                    'התנגדות לעלייה לארץ ישראל והמתנה לגאולה פסיבית בגולה',
+                    '"תורה ועבודה" – שילוב של שמירת מצוות וחיי תורה עם עבודה יצרנית והתיישבות חלוצית חקלאית',
+                    'הקמת מפלגה סוציאליסטית חילונית בערים הגדולות בלבד',
+                    'התמקדות בלימודי קודש ללא עיסוק בעבודה חקלאית'
+                ],
+                correct: 1,
+                explanation: 'תנועת הפועל המזרחי חרטה על דגלה את הסיסמה "תורה ועבודה" והקימה קיבוצים ומושבים דתיים המשלבים חיי תורה וערכים חלוציים.'
+            },
+            {
+                topic: 'unit3',
+                question: 'מה הייתה המלצתה המרכזית של "ועדת פיל" בשנת 1937 בעקבות המרד הערבי?',
+                options: [
+                    'הקמת מדינה ערבית אחת בכל שטחי ארץ ישראל',
+                    'חלוקת ארץ ישראל לשתי מדינות – מדינה יהודית ומדינה ערבית – והשארת אזור ירושלים ובית לחם תחת מנדט בריטי',
+                    'ביטול מוחלט של הצהרת בלפור והעברת המנדט לצרפת',
+                    'סיפוח ארץ ישראל למצרים'
+                ],
+                correct: 1,
+                explanation: 'ועדת פיל קבעה שהמנדט אינו ניתן לביצוע במתכונתו הקיימת והציעה לראשונה את רעיון חלוקת הארץ לשתי מדינות.'
+            },
+            {
+                topic: 'unit3',
+                question: 'מה היה "הפרהוד" שהתרחש ביוני 1941?',
+                options: [
+                    'פוגרום אלים ביהודי בגדאד שבעיראק על רקע הסתה פרו-נאצית ופעילות המופתי חאג\' אמין אל-חוסייני',
+                    'מבצע העפלה של יהודי צפון אפריקה לארץ ישראל',
+                    'הסכם שיתוף פעולה בין הבריטים להנהגת היישוב',
+                    'מרד של תושבי תל אביב נגד השלטון העות\'מאני'
+                ],
+                correct: 0,
+                explanation: 'הפרהוד (חג השבועות תש"א, יוני 1941) היה פרעות קשות ביהודי בגדאד שגבו מאות קורבנות וערערו את תחושת הביטחון של יהודי ארצות האסלאם.'
+            },
+            {
+                topic: 'unit4',
+                question: 'מה היה "הסטטוס קוו" שעוצב בראשית ימי המדינה (בעקבות מכתב הסוכנות היהודית לאגודת ישראל ב-1947)?',
+                options: [
+                    'הסכם שלום קבוע בין ישראל למצרים ולירדן',
+                    'הסדר להסדרת יחסי דת ומדינה בישראל בארבעה תחומים: שבת, כשרות, אישות (נישואין וגירושין) ואוטונומיה בחינוך הדתי',
+                    'החלטה על קליטת עולים מברית המועצות בלבד',
+                    'הסכם חלוקת המים בבקעת הירדן'
+                ],
+                correct: 1,
+                explanation: 'הסטטוס קוו נועד להבטיח את שיתוף הפעולה של הציבור הדתי והחרדי בהקמת המדינה תוך שמירה על צביונה היהודי בפרהסיה.'
+            }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 5. מאגר נתונים: מילון מושגים ומילות הוראה (שאלון 29281)
+        // -------------------------------------------------------------------------
+        const glossaryData = [
+            { term: 'ציין (מילת הוראה)', category: 'מילות הוראה', definition: 'כתיבה במילה או במספר מצומצם של מילים (כותרות) על הנושא או המושג ללא פירוט מורחב.' },
+            { term: 'הצג / תאר (מילת הוראה)', category: 'מילות הוראה', definition: '"צילום תמונת מצב": פירוט התופעה, האירוע או הפעולה (מאפיינים, זמן, מקום, משתתפים) ללא צורך בהבאת סיבות ותוצאות.' },
+            { term: 'הסבר (מילת הוראה)', category: 'מילות הוראה', definition: 'הבהרה ופירוש מעמיק של הגורמים או התוצאות של האירוע, תוך הדגשת הקשר הלוגי בין סיבה לתוצאה.' },
+            { term: 'נמק / בסס (מילת הוראה)', category: 'מילות הוראה', definition: 'הוכחת טענה או עמדה באמצעות עובדות היסטוריות, ציטוטים מהמקור, נתונים ודוגמאות.' },
+            { term: 'השווה (מילת הוראה)', category: 'מילות הוראה', definition: 'הצגת הדומה והשונה בין שני נושאים על פי קריטריונים ברורים תוך שימוש במילות קישור והסקת מסקנות.' },
+            { term: 'זכויות טבעיות', category: 'חטיבה 1', definition: 'עיקרון מרכזי בנאורות שלפיו כל אדם נולד עם זכויות יסוד (חיים, חירות, קניין ואושר) שניתנו מן הבורא ועל השלטון להגן עליהן.' },
+            { term: 'לסה פייר (Laissez-faire)', category: 'חטיבה 1', definition: 'עיקרון כלכלי בליברליזם הקורא לצמצום התערבות המדינה בכלכלה ולמתן חופש פעולה מלא לשוק החופשי ("תנו לעשות").' },
+            { term: 'אמנציפציה', category: 'חטיבה 1', definition: 'הענקת שוויון זכויות אזרחי ומשפטי מלא ליהודים במדינות אירופה בעת החדשה, וביטול ההגבלות והאפליה מימי הביניים.' },
+            { term: 'פקודת כרמיה (1870)', category: 'חטיבה 1', definition: 'צו של ממשלת צרפת שהעניק אזרחות צרפתית קולקטיבית לכל יהודי אלג\'יריה והשווה את מעמדם לאזרחי צרפת.' },
+            { term: 'טנזימאט', category: 'חטיבה 1', definition: 'סדרת רפורמות מודרניזציה באימפריה העות\'מאנית במאה ה-19 שהשוו בהדרגה את מעמד המיעוטים (יהודים ונוצרים) לזה של המוסלמים.' },
+            { term: 'הסכם ריבנטרופ-מולוטוב (1939)', category: 'חטיבה 1', definition: 'הסכם אי-התקפה בין גרמניה הנאצית לבריה"מ הקומוניסטית שכלל נספח סודי לחלוקת פולין והארצות הבלטיות.' },
+            { term: 'חוקי נירנברג (1935)', category: 'חטיבה 2', definition: 'חוקי גזע בגרמניה הנאצית ששללו מיהודים את אזרחותם הגרמנית ואסרו על נישואי תערובת בין יהודים לארים.' },
+            { term: 'הפתרון הסופי', category: 'חטיבה 2', definition: 'התוכנית הנאצית להשמדה שיטתית וטוטאלית של כל יהודי אירופה (החלה ב-1941 ומוסדה בוועידת ואנזה ב-1942).' },
+            { term: 'עמידה יהודית (קידוש החיים)', category: 'חטיבה 2', definition: 'מאבקם היומיומי של היהודים בשואה לשמור על צלם אנוש, ערבות הדדית, חינוך, תרבות ושמירת מצוות למרות תנאי ההשפלה והמוות.' },
+            { term: 'הפרהוד (1941)', category: 'חטיבה 3', definition: 'פוגרום אלים ביהודי בגדאד שבעיראק בחג השבועות תש"א, שהונע מהסתה פרו-נאצית ומהסכסוך בארץ ישראל.' },
+            { term: 'הפועל המזרחי', category: 'חטיבה 3', definition: 'תנועה ציונית-דתית חלוצית שהוקמה ב-1922 תחת הסיסמה "תורה ועבודה" והקימה קיבוצים ומושבים דתיים.' },
+            { term: 'הספר הלבן השלישי (1939)', category: 'חטיבה 3', definition: 'מסמך מדיניות בריטי (ספר מקדונלד) שהגביל את העלייה היהודית ואת רכישת הקרקעות בארץ ישראל והבטיח מדינה עצמאית בעלת רוב ערבי.' },
+            { term: 'כור ההיתוך', category: 'חטיבה 4', definition: 'מדיניות חברתית-תרבותית בישראל בשנות ה-50 ששאפה למזג את העולים מהתפוצות לחברה ישראלית-עברית אחידה תוך טשטוש תרבויות המוצא.' },
+            { term: 'תקופת ההמתנה (1967)', category: 'חטיבה 4', definition: 'השבועות שבין סגירת מצרי טיראן והכנסת כוחות מצריים לסיני לבין פרוץ מלחמת ששת הימים, שהתאפיינו בחרדה קיומית וגיוס מילואים נרחב.' }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 6. ניהול מצב (State) והתקדמות ב-LocalStorage
+        // -------------------------------------------------------------------------
+        let completedItems = JSON.parse(localStorage.getItem('bagrut_history_29281_progress') || '[]');
+        const totalTrackableItems = unitsSummaryData.length + sourcePracticeData.length;
+
+        function toggleCompleteItem(id) {
+            const index = completedItems.indexOf(id);
+            if (index === -1) {
+                completedItems.push(id);
+                showToast('יחידת לימוד סומנה כהושלמה! כל הכבוד.');
+            } else {
+                completedItems.splice(index, 1);
+            }
+            localStorage.setItem('bagrut_history_29281_progress', JSON.stringify(completedItems));
+            updateProgressUI();
+            renderUnitsSummary(currentChapterFilter);
+            renderSourcesPractice();
+        }
+
+        function updateProgressUI() {
+            const percentage = Math.round((completedItems.length / totalTrackableItems) * 100);
+            document.getElementById('progress-text').textContent = `${percentage}% (${completedItems.length}/${totalTrackableItems})`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function resetProgress() {
+            completedItems = [];
+            localStorage.removeItem('bagrut_history_29281_progress');
+            updateProgressUI();
+            renderUnitsSummary(currentChapterFilter);
+            renderSourcesPractice();
+            showToast('ההתקדמות אופסה בהצלחה.');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-navy-900 text-white border-r-4 border-gold-400 px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 fade-in pointer-events-auto';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold-400"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // -------------------------------------------------------------------------
+        // 7. ניווט בין לשוניות
+        // -------------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-300', 'hover:bg-navy-800', 'hover:text-white');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-300', 'hover:bg-navy-800', 'hover:text-white');
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            clearSearch();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------------
+        // 8. רינדור תוכן הלשוניות
+        // -------------------------------------------------------------------------
+        function renderLifeDomains() {
+            const container = document.getElementById('life-domains-grid');
+            container.innerHTML = lifeDomainsData.map(d => `
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                    <h4 class="font-bold text-navy-900 text-sm mb-1 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                        ${d.name}
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${d.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        let currentChapterFilter = 'all';
+        function filterChapters(unit) {
+            currentChapterFilter = unit;
+            document.querySelectorAll('.chap-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            event.target.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+            renderUnitsSummary(unit);
+        }
+
+        function renderUnitsSummary(filter = 'all') {
+            const container = document.getElementById('units-summary-container');
+            const filtered = filter === 'all' ? unitsSummaryData : unitsSummaryData.filter(u => u.unit === filter);
+
+            container.innerHTML = filtered.map(item => {
+                const isDone = completedItems.includes(item.id);
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm border ${isDone ? 'border-emerald-300 bg-emerald-50/10' : 'border-slate-200'} overflow-hidden transition-all">
+                        <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/70">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-gold-600 block mb-0.5">${item.unitName}</span>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">${item.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${item.subtitle}</p>
+                                </div>
+                            </div>
+                            <button onclick="toggleCompleteItem('${item.id}')" class="self-start sm:self-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 ${isDone ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">
+                                <i class="fa-solid ${isDone ? 'fa-check-circle' : 'fa-circle'}"></i>
+                                <span>${isDone ? 'נלמד והושלם' : 'סמן כנלמד'}</span>
+                            </button>
+                        </div>
+                        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            ${item.sections.map(sec => `
+                                <div class="bg-cream rounded-xl p-5 border border-amber-100">
+                                    <h4 class="font-extrabold text-navy-900 text-base mb-3 pb-2 border-b border-amber-200/70 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                                        ${sec.heading}
+                                    </h4>
+                                    <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                                        ${sec.points.map(pt => `
+                                            <li class="flex items-start gap-2.5">
+                                                <i class="fa-solid fa-angle-left text-gold-600 mt-1 shrink-0"></i>
+                                                <span>${pt}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSourcesPractice() {
+            const container = document.getElementById('sources-list');
+            container.innerHTML = sourcePracticeData.map((src, idx) => {
+                const isDone = completedItems.includes(src.id);
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">${src.examRef}</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">${idx + 1}. ${src.title}</h3>
+                            </div>
+                            <button onclick="toggleCompleteItem('${src.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">
+                                <i class="fa-solid ${isDone ? 'fa-check-double' : 'fa-check'}"></i>
+                                <span>${isDone ? 'תרגול הושלם' : 'סמן שתרגלתי'}</span>
+                            </button>
+                        </div>
+
+                        <div class="p-6 space-y-5">
+                            <div class="source-box p-4 sm:p-5 rounded-xl text-slate-800 text-sm sm:text-base leading-relaxed shadow-inner">
+                                <div class="text-xs font-bold text-amber-800 mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-quote-right"></i>
+                                    <span>רקע / פתיח מתוך שאלת הבגרות:</span>
+                                </div>
+                                <div>${src.sourceText}</div>
+                            </div>
+
+                            <div class="bg-navy-900/5 border border-navy-900/10 rounded-xl p-4">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1">סעיפי השאלה:</h4>
+                                <p class="text-sm sm:text-base text-slate-800 whitespace-pre-line font-medium">${src.question}</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">טיוטת תשובה אישית (כתבו בראשי פרקים לפני פתיחת המחוון):</label>
+                                <textarea rows="3" placeholder="כתבו כאן את התשובה שלכם לפי כללי הבגרות (פתיחה, גוף בנקודות, סיכום)..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:border-navy-900 transition-colors"></textarea>
+                            </div>
+
+                            <div>
+                                <button onclick="toggleRubric('rubric-${src.id}')" class="bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold px-5 py-2.5 rounded-xl text-sm shadow transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-key"></i>
+                                    <span>הצג / הסתר מחוון רשמי לבדיקה עצמית</span>
+                                </button>
+                            </div>
+
+                            <div id="rubric-${src.id}" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-5 fade-in">
+                                <h4 class="font-extrabold text-emerald-950 text-sm sm:text-base mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+                                    <span>נקודות החובה במחוון המיקודית (סמנו לעצמכם מה כללתם בתשובה):</span>
+                                </h4>
+                                <div class="space-y-2.5">
+                                    ${src.rubricChecklist.map(point => `
+                                        <label class="flex items-start gap-3 p-2.5 bg-white rounded-lg border border-emerald-100 cursor-pointer hover:bg-emerald-50/50 transition-colors">
+                                            <input type="checkbox" class="mt-1 w-4 h-4 accent-emerald-600 rounded">
+                                            <span class="text-sm text-slate-800 leading-relaxed">${point}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleRubric(elementId) {
+            document.getElementById(elementId).classList.toggle('hidden');
+        }
+
+        function renderGlossary() {
+            const container = document.getElementById('glossary-grid');
+            const query = (document.getElementById('glossary-filter')?.value || '').trim().toLowerCase();
+            const cat = document.getElementById('glossary-cat-filter')?.value || 'all';
+
+            const filtered = glossaryData.filter(g => {
+                const matchesText = g.term.toLowerCase().includes(query) || g.definition.toLowerCase().includes(query);
+                const matchesCat = cat === 'all' || g.category === cat;
+                return matchesText && matchesCat;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">לא נמצאו מושגים התואמים לחיפוש.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-gold-400 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-extrabold text-navy-900">${item.term}</h3>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">${item.category}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">${item.definition}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------------------
+        // 9. מנוע החידון האינטראקטיבי
+        // -------------------------------------------------------------------------
+        let activeQuizList = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let questionAnswered = false;
+
+        function initQuiz() {
+            const selectedTopic = document.getElementById('quiz-topic-select').value;
+            activeQuizList = selectedTopic === 'all' 
+                ? [...quizQuestionsData] 
+                : quizQuestionsData.filter(q => q.topic === selectedTopic);
+            
+            currentQuizIndex = 0;
+            quizScore = 0;
+            questionAnswered = false;
+
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('quiz-summary').classList.add('hidden');
+            document.getElementById('q-total').textContent = activeQuizList.length;
+            document.getElementById('q-score').textContent = '0';
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            questionAnswered = false;
+            const q = activeQuizList[currentQuizIndex];
+            document.getElementById('q-current').textContent = currentQuizIndex + 1;
+            document.getElementById('q-text').textContent = q.question;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectQuizOption(${idx})" id="opt-btn-${idx}" class="w-full text-right p-4 rounded-xl border-2 border-slate-200 hover:border-navy-800 hover:bg-slate-50 transition-all text-sm sm:text-base font-medium text-slate-800 flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-navy-900 font-bold flex items-center justify-center text-xs shrink-0">${['א', 'ב', 'ג', 'ד'][idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const q = activeQuizList[currentQuizIndex];
+            const isCorrect = selectedIdx === q.correct;
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('q-score').textContent = quizScore;
+            }
+
+            // צביעת הכפתורים
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-navy-800', 'hover:bg-slate-50');
+                
+                if (idx === q.correct) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-red-500', 'bg-red-50', 'text-red-950');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // הצגת משוב והסבר
+            const feedbackEl = document.getElementById('q-feedback');
+            feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-red-50', 'border-red-300', 'text-red-900');
+            
+            if (isCorrect) {
+                feedbackEl.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                feedbackEl.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-circle-check ml-1"></i> תשובה נכונה!</div><div>${q.explanation}</div>`;
+            } else {
+                feedbackEl.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+                feedbackEl.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-circle-xmark ml-1"></i> לא מדויק.</div><div>${q.explanation}</div>`;
+            }
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = currentQuizIndex === activeQuizList.length - 1 ? 'סיום וצפייה בציון' : 'לשאלה הבאה';
+        }
+
+        function nextQuestion() {
+            if (currentQuizIndex < activeQuizList.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-body').classList.add('hidden');
+                document.getElementById('quiz-summary').classList.remove('hidden');
+                const finalPercent = Math.round((quizScore / activeQuizList.length) * 100);
+                document.getElementById('final-score-text').textContent = `${quizScore} מתוך ${activeQuizList.length} (${finalPercent}%)`;
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // 10. חיפוש גלובלי באתר
+        // -------------------------------------------------------------------------
+        function handleSearch(val) {
+            const query = val.trim().toLowerCase();
+            const panel = document.getElementById('search-results-panel');
+            const list = document.getElementById('search-results-list');
+            document.getElementById('search-query-display').textContent = val;
+
+            if (query.length < 2) {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            const results = [];
+
+            // חיפוש ב-4 החטיבות
+            unitsSummaryData.forEach(item => {
+                const text = item.title + ' ' + item.subtitle + ' ' + item.sections.map(s => s.heading + ' ' + s.points.join(' ')).join(' ');
+                if (text.toLowerCase().includes(query)) {
+                    results.push({ type: item.unitName, title: item.title, desc: item.subtitle, tab: 'units-summary' });
+                }
+            });
+
+            // חיפוש במילון מושגים
+            glossaryData.forEach(item => {
+                if ((item.term + ' ' + item.definition).toLowerCase().includes(query)) {
+                    results.push({ type: item.category, title: item.term, desc: item.definition, tab: 'glossary' });
+                }
+            });
+
+            panel.classList.remove('hidden');
+            if (results.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-500 col-span-full">לא נמצאו תוצאות עבור "${val}".</p>`;
+            } else {
+                list.innerHTML = results.map(r => `
+                    <div onclick="switchTab('${r.tab}')" class="p-4 rounded-xl border border-slate-200 hover:border-gold-500 hover:bg-amber-50/30 cursor-pointer transition-all">
+                        <span class="text-xs font-bold text-gold-600">${r.type}</span>
+                        <h4 class="font-bold text-navy-900 text-sm mt-0.5">${r.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">${r.desc}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('global-search').value = '';
+            document.getElementById('search-results-panel').classList.add('hidden');
+        }
+
+        // -------------------------------------------------------------------------
+        // 11. אתחול ראשוני בטעינת העמוד
+        // -------------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+            renderLifeDomains();
+            renderUnitsSummary();
+            renderSourcesPractice();
+            renderGlossary();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
